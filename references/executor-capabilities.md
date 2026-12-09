@@ -14,7 +14,7 @@ Two companion files complete the picture:
 ```yaml
 name: string              # stable id, kebab-case
 mode: agentic | advisory  # agentic = edits files itself | advisory = returns text, brain applies
-role: string              # primary-code | second-opinion | context-gathering | usage-limit-fallback | high-quality-text
+role: string              # primary-code | primary-code-fallback | second-opinion | context-gathering | usage-limit-fallback | high-quality-text
 status: active | fallback | deferred
 can_edit: boolean
 can_run_commands: boolean
