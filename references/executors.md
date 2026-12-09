@@ -68,7 +68,7 @@ Add `last_verified` to an executor record when you want the harness to skip a fr
 
 - Present and within 24h: `smoke-status` reports `FRESH`
 - Present and older than 24h: `smoke-status` reports `STALE`
-- Absent: `smoke-status` reports `UNVERIFIED`, which keeps the old behavior of probing every session
+- Absent: `smoke-status` reports `UNVERIFIED` — run the PONG probe before relying on the executor this session
 
 Example:
 
@@ -102,9 +102,9 @@ When discovery finds nothing, ask the operator for each executor's `name`, `mode
 ## Known adapter: opencode (advisory)
 
 - **Binary:** `opencode`. On the operator's box: `C:\Users\A store\.bun\bin\opencode.exe` (installed via bun; not always on PATH — use the full path or confirm PATH).
-- **Invoke — non-interactive `run` subcommand:**
+- **Invoke — non-interactive `run` subcommand, stdin redirected (see the stdin rule):**
   ```powershell
-  opencode run -m opencode/gpt-5.5 --print-logs "Your full brief here"
+  cmd /c "opencode run --pure --model opencode/<model> \"<PROMPT>\" < NUL > out.log 2>&1"
   ```
   - `-m provider/model` — e.g. `opencode/gpt-5.5`, `opencode/gpt-5.5-pro`, `opencode/deepseek-v4-flash-free`, `opencode-go/deepseek-v4-pro`. List with `opencode models`.
   - `--print-logs` streams diagnostics to stderr so you can confirm it's alive.
@@ -145,8 +145,7 @@ Notes:
 Because opencode is 60s+, **always background body calls** and keep doing brain-work while they run. PowerShell, writing to a file you can poll:
 
 ```powershell
-$prompt = Get-Content brief.md -Raw
-opencode run -m opencode/gpt-5.5 --print-logs $prompt *> .orchestrate/<ts>/gpt55.out
+cmd /c "opencode run --pure --model opencode/<model> \"<PROMPT>\" < NUL > .orchestrate/<ts>/opencode.out 2>&1"
 ```
 
 Run this via the background-task mechanism, then poll the output file. Set a generous timeout (≥120s for opencode). Treat empty output past the timeout as an availability failure.
@@ -160,7 +159,7 @@ $wt = "../orchestrate-wt-$(Get-Random)"          # collision-proof; one per disp
 git worktree add $wt HEAD                          # isolated copy at current commit
 try {
     Push-Location $wt                              # <-- codex's cwd MUST be the worktree
-    try   { Get-Content ..\<repo>\brief.md -Raw | codex exec --skip-git-repo-check }
+    try   { Get-Content ..\<repo>\brief.md -Raw | codex exec --skip-git-repo-check --sandbox workspace-write }
     finally { Pop-Location }
     git -C $wt diff                                 # review what it actually did
     git -C $wt status --porcelain                   # confirm it wrote HERE, not in the live repo

@@ -71,7 +71,7 @@ Match the task to the executor's nature. The defining split is **agentic** (edit
 
 (Paid opencode models — e.g. gpt-5.5 — are **deferred** until funded; see `references/executor-capabilities.md` for the live status of every record.) Adapt the names/roles to whatever `executors.local.md` says. The principle is stable even when the toolbox changes: **agentic bodies for code that can be diffed and isolated; advisory bodies for text you'll integrate yourself; cheapest body for the lowest-stakes volume.**
 
-## v0.2 structured dispatch contract
+## Structured dispatch contract
 
 Before delegation, classify the task using `references/task-classes.md` — the canonical routing matrix; the most restrictive matching class wins. Then select an executor whose capability record in `references/executor-capabilities.md` allows that class. Then write the brief using `templates/brief-template.md`, whose YAML frontmatter (task class, risk, allowed paths, verification, revision cap) is the machine-readable half of the contract and whose run report schema is the output half.
 

@@ -8,7 +8,7 @@ The body re-loads the repo cold and shares none of your conversation. It does no
 
 ## Machine-readable frontmatter
 
-For v0.2+, every delegated task starts with YAML frontmatter so the brain, a future harness, and GitHub issues share the same contract — the canonical schema, field semantics, and worked examples live in `templates/brief-template.md`. Frontmatter is a **routing and enforcement layer, not a replacement for the human brief**: the prose sections below remain what the body actually works from.
+Every delegated task starts with YAML frontmatter so the brain, a future harness, and GitHub issues share the same contract — the canonical schema, field semantics, and worked examples live in `templates/brief-template.md`. Frontmatter is a **routing and enforcement layer, not a replacement for the human brief**: the prose sections below remain what the body actually works from.
 
 Frontmatter review rules (checked before dispatch):
 
@@ -19,7 +19,7 @@ Frontmatter review rules (checked before dispatch):
 
 ## Brief template
 
-The prose skeleton below predates v0.2 and remains valid; for new work, prefer the full v0.2 template in `templates/brief-template.md` (this skeleton plus frontmatter and the run report).
+The prose skeleton below is the human half of the brief. Dispatch with the full template in `templates/brief-template.md`, which adds the frontmatter and the run report.
 
 ````markdown
 # Brief: <one-line title>
@@ -88,7 +88,7 @@ That brief is tight enough that grading the result is mechanical: open each of t
 
 ## The review checklist (apply in order; stop at first hard fail)
 
-**Step zero — validate the run report against the frontmatter (before reading any code).** v0.2 runs return a machine-readable report (schema in `templates/brief-template.md`). Check: `touchedFiles` ⊆ `allowed_paths` — re-verified against the *actual diff*, not the report; every frontmatter `verification` command has a result — which you re-run yourself; `status`/`scopeCheck` treated as claims, never conclusions. A report that fails validation is rejected before implementation review begins. (Exit codes are not success signals — codex exits 0 on runs whose writes were all blocked; the touched-files check is the ground truth.)
+**Step zero — validate the run report against the frontmatter (before reading any code).** Runs return a machine-readable report (schema in `templates/brief-template.md`). Check: `touchedFiles` ⊆ `allowed_paths` — re-verified against the *actual diff*, not the report; every frontmatter `verification` command has a result — which you re-run yourself; `status`/`scopeCheck` treated as claims, never conclusions. A report that fails validation is rejected before implementation review begins. (Exit codes are not success signals — codex exits 0 on runs whose writes were all blocked; the touched-files check is the ground truth.)
 
 **Precondition — did the run complete?** Clean exit, summary present, every in-scope file actually touched. A partial/truncated run (the body died mid-transform, hit a usage limit at file 4 of 8) is a **discard**, not a revise — re-brief from a clean state. Never grade or integrate half a transform.
 
